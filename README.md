@@ -8,7 +8,7 @@ Panel iki şekilde açılır: Windows'ta kendi penceresinde çalışan masaüst�
 
 ### Hazır dosyayla
 
-Deponun **Releases** bölümünden indirin:
+`npm run paketle` komutu (aşağıda) `dist/` klasörüne iki dosya üretir; derlenmiş dosyalar depoda tutulmaz:
 
 - `PersonaPaneli-0.1.0-tasinabilir.exe`: kurulum yok, çift tıklayınca açılır. Her açılışta kendini geçici klasöre açtığı için ilk pencere birkaç saniye sonra gelir.
 - `PersonaPaneli-0.1.0-win-x64.zip`: zip'i bir klasöre çıkarıp içindeki `Persona Paneli.exe` dosyasını çift tıklayın. Daha hızlı açılır.
