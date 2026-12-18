@@ -48,4 +48,4 @@ PLAN.md                         Uygulama planı, karar etkilerinin bilimsel daya
 
 - Kişiler kurgusaldır; panel gerçek müşteri araştırmasının yerini tutmaz.
 - Değerlendirme şu an kural tabanlı bir ön modeldir; dil modeliyle değerlendirme PLAN.md'de anlatıldı.
-- Meta ilgi alanı ve davranış adlarını Reklam Yöneticisi'nde doğrulayın. 18 yaş altı yalnızca yaş, cinsiyet ve konumla hedeflenebilir.
+- Meta ilgi alanı ve davranış adlarını Reklam Yöneticisi'nde doğrulayın; 18 Aralık 2026 karşılaştırması `META-KONTROL.md` dosyasında. 18 yaş altı yalnızca yaş, cinsiyet ve konumla hedeflenebilir.
