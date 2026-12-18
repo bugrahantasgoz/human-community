@@ -1,0 +1,10 @@
+{
+  "baslik": "Mahallede sabah 7-10 arası 99 TL kahve ve simit menüsü",
+  "aciklama": "İşe giderken uğra, uygulamadan sipariş ver, sıra bekleme.",
+  "kategori": "kahve kahvaltı simit",
+  "anahtar_kelimeler": ["kahve", "kahvaltı", "simit", "uygulama"],
+  "fiyat_tl": 99,
+  "kanal": "Instagram",
+  "hedef_yas": [18, 65],
+  "ozellikler": { "indirim": true, "sosyal_kanit": false, "aciliyet": false, "ucretsiz_deneme": false, "taksit": false, "yeni_marka": true, "premium": false, "yerli": false, "surdurulebilir": false }
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Persona paneli</title>
+<meta name="claude:search" content="360 kurgusal kişiden oluşan hedef kitle paneli. Kişiler yaş grubu, cinsiyet, gelir, bölge ve anlık etkinliğe göre süzülür; her kartta kişinin İstanbul saatine göre şu an ne yaptığı görünür ve tıklayınca ayrıntılı hayat profili açılır. Fikir sına sekmesinde bir fikir ya da reklam paneli oylatılır. Pazarlama personası, müşteri profili, hedef kitle analizi aracı.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h1>Persona paneli</h1>
+        <p class="sub" id="saat">360 kurgusal kişi · İstanbul saati yükleniyor</p>
+      </div>
+      <nav class="tabs" aria-label="Bölümler">
+        <a href="#kisiler" id="tab-kisiler" class="tab on">Kişiler</a>
+        <a href="#fikir" id="tab-fikir" class="tab">Fikir sına</a>
+      </nav>
+    </div>
+    <div id="simdi" class="simdi" aria-live="polite"><p class="yukle" id="yukle">Panel yükleniyor…</p></div>
+  </div>
+</header>
+
+<main>
+  <section id="v-kisiler" class="band">
+    <div class="wrap">
+      <form class="filtre" id="filtre" onsubmit="return false">
+        <label class="ara"><span>Ara</span><input id="f-ara" type="search" placeholder="Ad, meslek, şehir, ilgi alanı…" autocomplete="off"></label>
+        <div class="seg" id="f-yas" role="group" aria-label="Yaş grubu"></div>
+        <label><span>Cinsiyet</span><select id="f-cins"><option value="">Hepsi</option><option>Kadın</option><option>Erkek</option><option>Non-binary</option></select></label>
+        <label><span>Gelir</span><select id="f-gelir"><option value="">Hepsi</option><option value="D">D · 45 bin altı</option><option value="A-O">A-O · 45-90 bin</option><option value="O">O · 90-160 bin</option><option value="O-Ü">O-Ü · 160-300 bin</option><option value="Ü">Ü · 300 bin üstü</option></select></label>
+        <label><span>Bölge</span><select id="f-bolge"><option value="">Hepsi</option></select></label>
+        <label><span>Şu an</span><select id="f-simdi"><option value="">Hepsi</option></select></label>
+      </form>
+      <p class="sayac" id="sayac"></p>
+      <div class="grid" id="liste"></div>
+      <p class="more"><button type="button" id="daha" hidden>Daha fazla göster</button></p>
+    </div>
+  </section>
+
+  <section id="v-fikir" class="band" hidden>
+    <div class="wrap fikir">
+      <form id="fikir-form" class="panel" onsubmit="return false">
+        <h2>Fikri ya da reklamı yaz</h2>
+        <label><span>Başlık</span><input id="i-baslik" required value="Mahallede sabah 7-10 arası 99 TL kahve ve simit menüsü"></label>
+        <label><span>Açıklama veya reklam metni</span><textarea id="i-aciklama" rows="3">İşe giderken uğra, uygulamadan sipariş ver, sıra bekleme.</textarea></label>
+        <label><span>Kategori ve anahtar kelimeler</span><input id="i-kategori" value="kahve kahvaltı simit"></label>
+        <div class="ikili">
+          <label><span>Fiyat (TL)</span><input id="i-fiyat" type="number" min="0" step="1" value="99" inputmode="numeric"></label>
+          <label><span>Kanal</span><select id="i-kanal"><option value="">Belirtilmedi</option><option selected>Instagram</option><option>Facebook</option><option>TikTok</option><option>YouTube</option><option>WhatsApp</option></select></label>
+        </div>
+        <div class="ikili">
+          <label><span>Hedef yaş en az</span><input id="i-ymin" type="number" min="13" max="99" value="16"></label>
+          <label><span>Hedef yaş en çok</span><input id="i-ymax" type="number" min="13" max="99" value="80"></label>
+        </div>
+        <fieldset><legend>Teklifte neler var?</legend>
+          <label class="chk"><input type="checkbox" id="o-indirim" checked> İndirim</label>
+          <label class="chk"><input type="checkbox" id="o-sosyal"> Yorum, puan, sosyal kanıt</label>
+          <label class="chk"><input type="checkbox" id="o-aciliyet"> Aciliyet (son gün, sınırlı)</label>
+          <label class="chk"><input type="checkbox" id="o-deneme"> Ücretsiz deneme</label>
+          <label class="chk"><input type="checkbox" id="o-taksit"> Taksit</label>
+          <label class="chk"><input type="checkbox" id="o-yeni"> Yeni, tanınmayan marka</label>
+          <label class="chk"><input type="checkbox" id="o-premium"> Premium, lüks dil</label>
+          <label class="chk"><input type="checkbox" id="o-yerli"> Yerli üretim</label>
+          <label class="chk"><input type="checkbox" id="o-cevre"> Çevreci</label>
+        </fieldset>
+        <label><span>Ne zaman görüyorlar?</span><input id="i-zaman" type="datetime-local"></label>
+        <p class="ipucu">Boş bırakırsan şu anki İstanbul saati kullanılır. Saat değişince kişilerin yorgunluğu, yaptığı iş ve dikkati de değişir.</p>
+        <button type="button" id="degerlendir" class="ana">Paneli oylat</button>
+      </form>
+      <div id="sonuc" class="sonuc"></div>
+    </div>
+  </section>
+</main>
+
+<div id="detay" class="detay" hidden role="dialog" aria-modal="true" aria-labelledby="d-ad">
+  <div class="kapak" id="kapak"></div>
+  <article class="sayfa" id="d-icerik" tabindex="-1"></article>
+</div>
+
+<footer class="band alt"><div class="wrap"><p>Kişilerin hepsi kurgusaldır. Panel bir fikri hızlıca farklı gözlerle sınamak içindir; gerçek müşteri araştırmasının yerini tutmaz. Meta hedefleme adlarını Reklam Yöneticisi'nde doğrulayın.</p></div></footer>
+
+<script type="module" src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

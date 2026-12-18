@@ -1,0 +1,17 @@
+{
+  "name": "persona-paneli",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kurgusal persona paneliyle fikir ve reklam ön sınaması, canlı hayat simülasyonu ve Meta kitle hazırlığı",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node scripts/serve.js 8080",
+    "simule": "node scripts/simulate.js --gun 30 --tohum 42",
+    "degerlendir": "node scripts/evaluate.js data/ornek-fikir.json",
+    "meta": "node scripts/meta-export.js",
+    "test": "node --test test/core.test.js"
+  }
+}

@@ -1,0 +1,670 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "persona-paneli/persona.schema.json",
+  "title": "Persona",
+  "description": "Kurgusal persona paneli kaydı. data/personas.json bu nesnelerin dizisidir.",
+  "type": "object",
+  "required": [
+    "id",
+    "ad",
+    "soyad",
+    "yas",
+    "cinsiyet",
+    "ulke",
+    "sehir",
+    "ilce",
+    "bolge",
+    "yerlesim",
+    "meslek",
+    "sektor",
+    "egitim",
+    "medeni_durum",
+    "hane",
+    "gelir_bandi",
+    "gelir_aciklama",
+    "ozet",
+    "kisilik_degerler",
+    "teknoloji_puani",
+    "platformlar",
+    "satin_alma_aliskanligi",
+    "tipik_itiraz",
+    "detay",
+    "karar_profili",
+    "guncel_durum",
+    "meta"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "P001-P360",
+      "pattern": "^P[0-9]{3}$"
+    },
+    "ad": {
+      "type": "string",
+      "description": "Ad"
+    },
+    "soyad": {
+      "type": "string",
+      "description": "Soyad"
+    },
+    "yas": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 100,
+      "description": "Yaş"
+    },
+    "cinsiyet": {
+      "enum": [
+        "Kadın",
+        "Erkek",
+        "Non-binary"
+      ]
+    },
+    "ulke": {
+      "type": "string",
+      "description": "Yaşadığı ülke"
+    },
+    "sehir": {
+      "type": "string",
+      "description": "Şehir"
+    },
+    "ilce": {
+      "type": "string",
+      "description": "İlçe, köy ya da semt"
+    },
+    "bolge": {
+      "enum": [
+        "Marmara",
+        "Ege",
+        "Akdeniz",
+        "İç Anadolu",
+        "Karadeniz",
+        "Doğu Anadolu",
+        "Güneydoğu Anadolu",
+        "Yurt dışı"
+      ]
+    },
+    "yerlesim": {
+      "enum": [
+        "Büyükşehir merkezi",
+        "Şehir merkezi",
+        "İlçe",
+        "Kasaba",
+        "Köy",
+        "Yurt dışı şehir"
+      ]
+    },
+    "meslek": {
+      "type": "string",
+      "description": "Panelde benzersiz meslek ya da uğraş"
+    },
+    "sektor": {
+      "type": "string",
+      "description": "Sektör"
+    },
+    "egitim": {
+      "type": "string",
+      "description": "Eğitim durumu"
+    },
+    "medeni_durum": {
+      "type": "string",
+      "description": "Medeni durum"
+    },
+    "hane": {
+      "type": "string",
+      "description": "Hanede kim var"
+    },
+    "gelir_bandi": {
+      "enum": [
+        "D",
+        "A-O",
+        "O",
+        "O-Ü",
+        "Ü"
+      ],
+      "description": "Aylık hane geliri, 2026 TL: D <45.000; A-O 45.000-90.000; O 90.000-160.000; O-Ü 160.000-300.000; Ü >300.000"
+    },
+    "gelir_aciklama": {
+      "type": "string",
+      "description": "Gelir kaynakları, borç ve birikim"
+    },
+    "ozet": {
+      "type": "string",
+      "description": "2-3 cümlelik kısa hikâye"
+    },
+    "kisilik_degerler": {
+      "type": "string",
+      "description": "Kişilik ve değerler"
+    },
+    "teknoloji_puani": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "1 çok az, 5 her şeyi dijital yapar"
+    },
+    "platformlar": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "description": "Kullandığı platformlar"
+    },
+    "satin_alma_aliskanligi": {
+      "type": "string",
+      "description": "Satın alma alışkanlığı"
+    },
+    "tipik_itiraz": {
+      "type": "string",
+      "description": "Onu 'hayır' dedirten tipik itiraz"
+    },
+    "detay": {
+      "type": "object",
+      "description": "Ayrıntılı hayat profili",
+      "required": [
+        "hayat_hikayesi",
+        "kisilik_ozellikleri",
+        "is_hayati",
+        "aile_iliskiler",
+        "para_durumu",
+        "sevdikleri",
+        "sevmedikleri",
+        "hobiler",
+        "hayaller",
+        "korkular_dertler",
+        "hayal_kirikliklari",
+        "medya_sosyal_medya",
+        "satin_alma_karari",
+        "tipik_gun_hafta_ici",
+        "tipik_gun_hafta_sonu"
+      ],
+      "properties": {
+        "hayat_hikayesi": {
+          "type": "string",
+          "description": "Paragraf"
+        },
+        "kisilik_ozellikleri": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 3,
+          "description": "Sıfatlar"
+        },
+        "is_hayati": {
+          "type": "string",
+          "description": "İş ya da okul hayatı"
+        },
+        "aile_iliskiler": {
+          "type": "string",
+          "description": "Aile, partner, arkadaşlar"
+        },
+        "para_durumu": {
+          "type": "string",
+          "description": "Gelir-gider, borç, birikim"
+        },
+        "sevdikleri": {
+          "type": "object",
+          "required": [
+            "yemek",
+            "markalar",
+            "muzik",
+            "mekanlar",
+            "dizi_medya",
+            "diger"
+          ],
+          "properties": {
+            "yemek": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 0,
+              "description": "yemek"
+            },
+            "markalar": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 0,
+              "description": "markalar"
+            },
+            "muzik": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 0,
+              "description": "muzik"
+            },
+            "mekanlar": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 0,
+              "description": "mekanlar"
+            },
+            "dizi_medya": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 0,
+              "description": "dizi_medya"
+            },
+            "diger": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 0,
+              "description": "diger"
+            }
+          }
+        },
+        "sevmedikleri": {
+          "type": "object",
+          "required": [
+            "yemek",
+            "markalar",
+            "muzik",
+            "mekanlar",
+            "dizi_medya",
+            "diger"
+          ],
+          "properties": {
+            "yemek": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 0,
+              "description": "yemek"
+            },
+            "markalar": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 0,
+              "description": "markalar"
+            },
+            "muzik": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 0,
+              "description": "muzik"
+            },
+            "mekanlar": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 0,
+              "description": "mekanlar"
+            },
+            "dizi_medya": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 0,
+              "description": "dizi_medya"
+            },
+            "diger": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 0,
+              "description": "diger"
+            }
+          }
+        },
+        "hobiler": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "description": "Hobiler"
+        },
+        "hayaller": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "description": "Hayaller"
+        },
+        "korkular_dertler": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "description": "Korkular ve dertler"
+        },
+        "hayal_kirikliklari": {
+          "type": "string",
+          "description": "Hayal kırıklıkları"
+        },
+        "medya_sosyal_medya": {
+          "type": "string",
+          "description": "Medya ve sosyal medya alışkanlıkları"
+        },
+        "satin_alma_karari": {
+          "type": "string",
+          "description": "Satın alma kararını nasıl verir"
+        },
+        "tipik_gun_hafta_ici": {
+          "type": "array",
+          "minItems": 8,
+          "description": "Saat sırasına göre etkinlikler; her madde bir sonrakine kadar sürer.",
+          "items": {
+            "type": "object",
+            "required": [
+              "saat",
+              "aktivite",
+              "kategori"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "saat": {
+                "type": "string",
+                "description": "HH:MM",
+                "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+              },
+              "aktivite": {
+                "type": "string",
+                "description": "Somut etkinlik"
+              },
+              "kategori": {
+                "enum": [
+                  "uyku",
+                  "hazirlik",
+                  "yol",
+                  "is",
+                  "okul",
+                  "ders_calisma",
+                  "ogle_arasi",
+                  "yemek",
+                  "ev_isi",
+                  "cocuk_bakimi",
+                  "bakim_verme",
+                  "alisveris",
+                  "spor",
+                  "sosyal",
+                  "aile",
+                  "ibadet",
+                  "ekran",
+                  "hobi",
+                  "dinlenme",
+                  "saglik"
+                ],
+                "description": "Anlık durum hesabında kullanılan etkinlik türü"
+              }
+            }
+          }
+        },
+        "tipik_gun_hafta_sonu": {
+          "type": "array",
+          "minItems": 8,
+          "description": "Saat sırasına göre etkinlikler; her madde bir sonrakine kadar sürer.",
+          "items": {
+            "type": "object",
+            "required": [
+              "saat",
+              "aktivite",
+              "kategori"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "saat": {
+                "type": "string",
+                "description": "HH:MM",
+                "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+              },
+              "aktivite": {
+                "type": "string",
+                "description": "Somut etkinlik"
+              },
+              "kategori": {
+                "enum": [
+                  "uyku",
+                  "hazirlik",
+                  "yol",
+                  "is",
+                  "okul",
+                  "ders_calisma",
+                  "ogle_arasi",
+                  "yemek",
+                  "ev_isi",
+                  "cocuk_bakimi",
+                  "bakim_verme",
+                  "alisveris",
+                  "spor",
+                  "sosyal",
+                  "aile",
+                  "ibadet",
+                  "ekran",
+                  "hobi",
+                  "dinlenme",
+                  "saglik"
+                ],
+                "description": "Anlık durum hesabında kullanılan etkinlik türü"
+              }
+            }
+          }
+        }
+      }
+    },
+    "karar_profili": {
+      "type": "object",
+      "description": "Kalıcı karar verme eğilimleri (1-5)",
+      "required": [
+        "fiyat_hassasiyeti",
+        "durtusellik",
+        "sosyal_kanit_etkisi",
+        "marka_sadakati",
+        "risk_toleransi",
+        "kayiptan_kacinma",
+        "bilgi_arama",
+        "stres_tabani",
+        "maas_gunu",
+        "aciklama"
+      ],
+      "properties": {
+        "fiyat_hassasiyeti": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "fiyat_hassasiyeti"
+        },
+        "durtusellik": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "durtusellik"
+        },
+        "sosyal_kanit_etkisi": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "sosyal_kanit_etkisi"
+        },
+        "marka_sadakati": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "marka_sadakati"
+        },
+        "risk_toleransi": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "risk_toleransi"
+        },
+        "kayiptan_kacinma": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "kayiptan_kacinma"
+        },
+        "bilgi_arama": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "bilgi_arama"
+        },
+        "stres_tabani": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "stres_tabani"
+        },
+        "maas_gunu": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 31,
+          "description": "Ayın kaçında para girer; düzensizse null"
+        },
+        "aciklama": {
+          "type": "string",
+          "description": "Karar tarzının özü"
+        }
+      }
+    },
+    "guncel_durum": {
+      "type": "object",
+      "description": "Bu haftaki durum; canlı durum ve simülasyonun başlangıç noktası",
+      "required": [
+        "ruh_hali",
+        "stres",
+        "yorgunluk",
+        "zaman_baskisi",
+        "ay_sonu_para",
+        "son_yasadiklari",
+        "etkisi"
+      ],
+      "properties": {
+        "ruh_hali": {
+          "type": "string",
+          "description": "Kısa ifade"
+        },
+        "stres": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "1-5"
+        },
+        "yorgunluk": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "1-5"
+        },
+        "zaman_baskisi": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "1-5"
+        },
+        "ay_sonu_para": {
+          "enum": [
+            "rahat",
+            "idare ediyor",
+            "sıkışık",
+            "borçlu"
+          ]
+        },
+        "son_yasadiklari": {
+          "type": "string",
+          "description": "Bu hafta yaşadığı olay"
+        },
+        "etkisi": {
+          "type": "string",
+          "description": "Bu durumun karar vermeye etkisi, tek cümle"
+        }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "description": "Meta (Facebook/Instagram) hedefleme alanları. Adları Reklam Yöneticisi'nde doğrulayın.",
+      "required": [
+        "yas",
+        "cinsiyet",
+        "konum",
+        "dil",
+        "iliski_durumu",
+        "egitim",
+        "is_unvani_sektor",
+        "ilgi_alanlari",
+        "davranislar",
+        "kitle_notu",
+        "hedeflenebilir"
+      ],
+      "properties": {
+        "yas": {
+          "type": "string",
+          "description": "Yaş"
+        },
+        "cinsiyet": {
+          "type": "string",
+          "description": "Kadın, Erkek ya da Tümü"
+        },
+        "konum": {
+          "type": "string",
+          "description": "Şehir ve yarıçap"
+        },
+        "dil": {
+          "type": "string",
+          "description": "Diller"
+        },
+        "iliski_durumu": {
+          "type": "string",
+          "description": "Meta ilişki durumu"
+        },
+        "egitim": {
+          "type": "string",
+          "description": "Meta eğitim düzeyi"
+        },
+        "is_unvani_sektor": {
+          "type": "string",
+          "description": "İş unvanı ya da sektör"
+        },
+        "ilgi_alanlari": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0,
+          "description": "Meta ilgi alanları; 18 yaş altında 'hedeflenemez (18 yaş altı)'"
+        },
+        "davranislar": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0,
+          "description": "Meta davranışları"
+        },
+        "kitle_notu": {
+          "type": "string",
+          "description": "Lookalike ya da özel kitle önerisi"
+        },
+        "hedeflenebilir": {
+          "type": "boolean",
+          "description": "18 yaş altında false: yalnızca yaş, cinsiyet ve konumla hedeflenir"
+        }
+      }
+    }
+  }
+}
