@@ -6,12 +6,11 @@ Panel iki şekilde açılır: Windows'ta kendi penceresinde çalışan masaüst�
 
 ## Masaüstü uygulaması (Windows)
 
-### Hazır dosyayla
+### Kurulum dosyasıyla
 
-`npm run paketle` komutu (aşağıda) `dist/` klasörüne iki dosya üretir; derlenmiş dosyalar depoda tutulmaz:
+`PersonaPaneli-Kurulum-1.0.0.exe` tek dosyalık kurulumdur. Çift tıklayın, kurulum klasörünü onaylayın; uygulama bilgisayara kurulur, masaüstüne ve Başlat menüsüne **Persona Paneli** kısayolu eklenir. Yönetici izni gerekmez. Kaldırmak için Windows'un **Uygulamalar** ayarından Persona Paneli'ni kaldırın.
 
-- `PersonaPaneli-0.1.0-tasinabilir.exe`: kurulum yok, çift tıklayınca açılır. Her açılışta kendini geçici klasöre açtığı için ilk pencere birkaç saniye sonra gelir.
-- `PersonaPaneli-0.1.0-win-x64.zip`: zip'i bir klasöre çıkarıp içindeki `Persona Paneli.exe` dosyasını çift tıklayın. Daha hızlı açılır.
+Kurulum dosyası deponun **Releases** bölümündeki 1.0.0 sürümünde durur (derlenmiş dosyalar kaynak kodla birlikte tutulmaz). Kendiniz üretmek için aşağıdaki `npm run paketle` komutunu kullanın.
 
 Dosya imzalı olmadığı için Windows ilk açılışta "Windows bilgisayarınızı korudu" uyarısı gösterebilir. **Ek bilgi** ve ardından **Yine de çalıştır** seçeneğiyle açılır.
 
@@ -24,8 +23,10 @@ Node 18 ya da üstü gerekir. Depo klasöründe:
 ```
 npm install          # Electron ve paketleyiciyi kurar (bir kez)
 npm run masaustu     # uygulamayı pencerede açar
-npm run paketle      # dist/ klasörüne taşınabilir .exe ve zip üretir
+npm run paketle      # dist/ klasörüne PersonaPaneli-Kurulum-1.0.0.exe kurulum dosyasını üretir
 ```
+
+Kurulum dosyası en kolay Windows'ta üretilir; macOS ya da Linux'ta electron-builder bunun için Wine ister.
 
 Masaüstü kodu `masaustu/main.cjs` dosyasındadır. Sayfayı yerel sunucu açmadan, uygulamanın kendi dosyalarından `panel://` adresiyle yükler; dış bağlantılar varsayılan tarayıcıda açılır.
 

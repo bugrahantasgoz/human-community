@@ -1,6 +1,6 @@
 {
   "name": "persona-paneli",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Kurgusal persona paneliyle fikir ve reklam ön sınaması, canlı hayat simülasyonu ve Meta kitle hazırlığı",
   "type": "module",
@@ -14,7 +14,7 @@
     "meta": "node scripts/meta-export.js",
     "test": "node --test test/core.test.js",
     "masaustu": "electron .",
-    "paketle": "electron-builder --win --x64"
+    "paketle": "electron-builder --win nsis --x64"
   },
   "main": "masaustu/main.cjs",
   "devDependencies": {
@@ -38,14 +38,22 @@
     ],
     "win": {
       "target": [
-        "portable",
-        "zip"
+        "nsis"
       ],
-      "signAndEditExecutable": false,
-      "artifactName": "PersonaPaneli-${version}-win-${arch}.${ext}"
+      "signAndEditExecutable": false
     },
-    "portable": {
-      "artifactName": "PersonaPaneli-${version}-tasinabilir.exe"
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Persona Paneli",
+      "installerLanguages": [
+        "tr_TR"
+      ],
+      "language": "1055",
+      "artifactName": "PersonaPaneli-Kurulum-${version}.exe"
     }
   }
 }
