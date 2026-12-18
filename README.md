@@ -2,9 +2,34 @@
 
 360 kurgusal kişiden oluşan bir hedef kitle paneli. Kişilere göz atar, her birinin ayrıntılı hayatını ve **şu an ne yaptığını** görürsünüz; bir fikir ya da reklam yazıp paneli oylatırsınız; seçtiğiniz kişilerden Meta kitle önerisi çıkarırsınız.
 
-Bu klasör yeni bir GitHub deposunun köküne olduğu gibi kopyalanmak üzere hazırlandı. Hiçbir paket kurmanız gerekmez.
+Panel iki şekilde açılır: Windows'ta kendi penceresinde çalışan masaüstü uygulaması olarak ya da tarayıcıda. Tarayıcı sürümü için hiçbir paket kurmanız gerekmez.
 
-## Çalıştırma
+## Masaüstü uygulaması (Windows)
+
+### Hazır dosyayla
+
+Deponun **Releases** bölümünden indirin:
+
+- `PersonaPaneli-0.1.0-tasinabilir.exe`: kurulum yok, çift tıklayınca açılır. Her açılışta kendini geçici klasöre açtığı için ilk pencere birkaç saniye sonra gelir.
+- `PersonaPaneli-0.1.0-win-x64.zip`: zip'i bir klasöre çıkarıp içindeki `Persona Paneli.exe` dosyasını çift tıklayın. Daha hızlı açılır.
+
+Dosya imzalı olmadığı için Windows ilk açılışta "Windows bilgisayarınızı korudu" uyarısı gösterebilir. **Ek bilgi** ve ardından **Yine de çalıştır** seçeneğiyle açılır.
+
+Uygulama internet olmadan da çalışır; internet yoksa yalnızca yazı tipi sistem yazı tipine döner.
+
+### Kaynak koddan
+
+Node 18 ya da üstü gerekir. Depo klasöründe:
+
+```
+npm install          # Electron ve paketleyiciyi kurar (bir kez)
+npm run masaustu     # uygulamayı pencerede açar
+npm run paketle      # dist/ klasörüne taşınabilir .exe ve zip üretir
+```
+
+Masaüstü kodu `masaustu/main.cjs` dosyasındadır. Sayfayı yerel sunucu açmadan, uygulamanın kendi dosyalarından `panel://` adresiyle yükler; dış bağlantılar varsayılan tarayıcıda açılır.
+
+## Tarayıcıda çalıştırma
 
 Node 18 ya da üstü gerekir.
 
@@ -35,6 +60,7 @@ node scripts/meta-export.js --yas 24-35 --gelir O,O-Ü
 
 ```
 index.html, app.js, style.css   Göz atma, hayat profili ve fikir sınama sayfası
+masaustu/                       Windows masaüstü uygulaması (Electron)
 core/                           Ortak çekirdek (tarayıcı ve Node): saat, program, anlık durum, karar etkileri, değerlendirme, simülasyon
 data/personas.json              360 kişi (her satır bir kişi)
 data/schema.json                Kişi kaydının JSON şeması

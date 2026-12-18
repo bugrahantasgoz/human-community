@@ -1,5 +1,6 @@
 :root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#070f26);--panel:light-dark(#ffffff,#0f1c3d);--ink:light-dark(#0d1630,#e8ecf6);--mute:light-dark(#4b5675,#a3adc8);--line:light-dark(#d9deea,#22325c);--navy:#0b1f4b;--mag:#e0115f;--mag-soft:light-dark(#fde5ee,#3a0d22);--ok:light-dark(#0b7a4b,#4fd69a);--chip:light-dark(#eef1f8,#17264c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}

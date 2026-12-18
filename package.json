@@ -12,6 +12,40 @@
     "simule": "node scripts/simulate.js --gun 30 --tohum 42",
     "degerlendir": "node scripts/evaluate.js data/ornek-fikir.json",
     "meta": "node scripts/meta-export.js",
-    "test": "node --test test/core.test.js"
+    "test": "node --test test/core.test.js",
+    "masaustu": "electron .",
+    "paketle": "electron-builder --win --x64"
+  },
+  "main": "masaustu/main.cjs",
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.bugrahantasgoz.personapaneli",
+    "productName": "Persona Paneli",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "app.js",
+      "style.css",
+      "core/**",
+      "data/**",
+      "masaustu/**",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "portable",
+        "zip"
+      ],
+      "signAndEditExecutable": false,
+      "artifactName": "PersonaPaneli-${version}-win-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "PersonaPaneli-${version}-tasinabilir.exe"
+    }
   }
 }
